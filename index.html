@@ -119,16 +119,16 @@ footer{margin-top:24px;text-align:center}footer a{color:var(--muted);font-size:1
    ================================================================ */
 const CONFIG = {
   // 1) Highly ID projesi: oturum, profil, plan (user_entitlements)
-  AUTH_SUPABASE_URL: '',
-  AUTH_SUPABASE_ANON_KEY: '',
+  AUTH_SUPABASE_URL: 'https://ttuxfivcwdpyvhmybbna.supabase.co',
+  AUTH_SUPABASE_ANON_KEY: 'sb_publishable_ee4lJrXXYqOIVkRU6WrBTw_sP6UdVpg',
   // 2) Paste projesi: pastes, enforce_paste_rules(), fetch_paste()
-  PASTE_SUPABASE_URL: '',
-  PASTE_SUPABASE_ANON_KEY: '',
+  PASTE_SUPABASE_URL: 'https://qdedhqquerrssvstdkvh.supabase.co',
+  PASTE_SUPABASE_ANON_KEY: 'sb_publishable_DEOY1J_q6UsahWk4cqio6w_s5LLAS9n',
   // Highly ID — OAuth2 Authorization Code (+PKCE)
-  HIGHLY_CLIENT_ID: '',                                    // Geliştirici panelindeki CLIENT_ID
+  HIGHLY_CLIENT_ID: 'hly_Cr9VbZKENdtIipUOKiGzhlSy',                                    // Geliştirici panelindeki CLIENT_ID
   REDIRECT_URI: 'https://paste.highly.com.tr/index.html',  // panelde tanımlıyla BİREBİR aynı olmalı
   OAUTH_AUTHORIZE_URL: 'https://id.highly.com.tr/oauth/authorize',
-  OAUTH_EXCHANGE_URL: '',  // highly-oauth Edge Function: https://<AUTH-PROJE-REF>.supabase.co/functions/v1/highly-oauth
+  OAUTH_EXCHANGE_URL: 'https://ttuxfivcwdpyvhmybbna.supabase.co/functions/v1/highly-oauth',  // highly-oauth Edge Function: https://<AUTH-PROJE-REF>.supabase.co/functions/v1/highly-oauth
   OAUTH_SCOPE: '',         // boşsa gönderilmez
   USE_PKCE: true
 };
