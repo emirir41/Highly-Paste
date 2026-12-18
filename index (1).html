@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090a12">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Highly Paste</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236366f1'/%3E%3Cpath fill='%23fff' d='M9 8h4.5v6h5V8H23v16h-4.5v-6h-5v6H9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#6366f1;--accent2:#8b8ffa;--bg:#090a12;--surface:#121426;--surface2:#1a1d33;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--text:#eef0ff;--text2:#a9aed0;--muted:#7076a0;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);padding-top:env(safe-area-inset-top,0)}
+body{margin:0;color:var(--text);font:15px/1.55 'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0);background:radial-gradient(900px 420px at 50% -120px,rgba(99,102,241,.22),transparent 70%) no-repeat,var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 56px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+header{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-family:Syne,sans-serif}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#7c7ff7,#4f46e5);color:#fff;font:800 22px/1 Syne,sans-serif;box-shadow:0 6px 20px -6px rgba(99,102,241,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.word{font:800 22px/1 Syne,sans-serif;letter-spacing:-.03em}
+.sub{font:500 13px 'DM Sans',sans-serif;color:var(--muted);align-self:flex-end;margin-bottom:1px}
+
+h1{font:800 clamp(28px,6.4vw,40px)/1.04 Syne,sans-serif;letter-spacing:-.035em;margin:0 0 8px}
+.lead{color:var(--text2);margin:0 0 22px;max-width:46ch}
+h2{font:700 17px Syne,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+
+button{font:inherit;cursor:pointer;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:9px 15px;transition:border-color .15s,background .15s,transform .1s}
+button:hover{border-color:var(--accent2)}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:not-allowed}
+button.pri{background:linear-gradient(180deg,#7073f5,#5558ea);border-color:#6366f1;color:#fff;font-weight:600;box-shadow:0 8px 22px -10px rgba(99,102,241,.9)}
+button.sm{padding:5px 11px;font-size:13px;border-radius:9px}button.danger:hover{border-color:var(--bad);color:var(--bad)}
+.chip{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border-radius:99px}
+.chip .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);font:700 12px Syne,sans-serif;color:#fff}
+
+.tabs{display:flex;gap:4px;background:var(--surface);padding:4px;border-radius:14px;border:1px solid var(--line);margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--text2);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.tabs button.on{background:var(--surface2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--accent);color:#fff;font:700 12px/20px 'DM Sans';text-align:center}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card.main{border-radius:22px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 60%),var(--surface);border-color:var(--line2)}
+textarea,input,select{width:100%;background:rgba(0,0,0,.3);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:200px;border-radius:14px;resize:vertical;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+textarea:focus,input:focus,select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(99,102,241,.22)}
+input:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sb{justify-content:space-between}.grow{flex:1;min-width:150px}
+.muted{color:var(--muted);font-size:13px}
+.lbl{color:var(--text2);font-size:13px;margin-bottom:5px}
+label.chk{display:flex;gap:11px;align-items:flex-start;cursor:pointer;padding:11px 13px;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+label.chk:has(input:checked){border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.06)}
+label.chk input{width:auto;margin-top:4px;accent-color:var(--accent)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.notice{padding:10px 13px;border-radius:11px;font-size:13.5px;margin:10px 0;border:1px solid var(--line);background:var(--surface2)}
+.warn{border-color:rgba(251,191,36,.45);color:var(--warn)}.bad{border-color:rgba(248,113,113,.45);color:var(--bad)}.okc{border-color:rgba(52,211,153,.45);color:var(--ok)}
+.bar{height:7px;background:var(--surface2);border-radius:9px;overflow:hidden;margin:10px 0 5px}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:9px;transition:width .4s}
+.pill{font-size:12px;padding:4px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--surface2);color:var(--text2);white-space:nowrap}
+.pill[data-plan=tools]{border-color:rgba(99,102,241,.6);color:var(--accent2)}
+.pill[data-plan=extra]{border-color:transparent;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;font-weight:600}
+
+.ticket{border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(99,102,241,.14),transparent 70%)}
+.code{display:flex;flex-wrap:wrap;gap:.4em;font:800 clamp(32px,9vw,48px)/1.05 Syne,sans-serif;letter-spacing:.07em;color:var(--text);margin:2px 0}
+.out{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:55vh;overflow:auto;margin:10px 0}
+.item{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}
+.item .c{font:700 14px ui-monospace,monospace;letter-spacing:.06em;color:var(--accent2)}
+.item .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line2);font:700 13px Syne,sans-serif;flex:none}
+.item .who{font-weight:600;font-size:14px}
+.hidden{display:none!important}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--line2);border-radius:18px;padding:20px;width:min(460px,calc(100% - 28px))}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+footer{margin-top:28px;text-align:center}footer a{color:var(--muted);font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translate(-50%,20px);background:var(--surface2);border:1px solid var(--line2);padding:10px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:99;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="mark" aria-hidden="true">H</span><span class="word">Highly</span><span class="sub">Paste</span></div>
+    <button class="sm chip" id="acctBtn">Giriş yap</button>
+  </header>
+  <div id="cfgNotice"></div>
+
+  <h1>Yapıştır, kodu paylaş.</h1>
+  <p class="lead">Metni gönder, 8 haneli kodla ya da doğrudan bir kullanıcı adına ulaştır. İstersen okunur okunmaz tamamen silinsin.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="send">Gönder</button>
+    <button data-tab="get">Al <span class="badge hidden" id="inboxBadge">0</span></button>
+  </div>
+
+  <section id="tab-send">
+    <div class="card main">
+      <div class="row sb" style="margin-bottom:10px"><h2 style="margin:0">Yeni metin</h2><button class="sm" id="pasteBtn">Panodan yapıştır</button></div>
+      <textarea id="content" placeholder="Metin, not veya kod yapıştır…" maxlength="100000" spellcheck="false"></textarea>
+      <div class="row sb muted" style="margin-top:7px"><span id="count">0 / 100.000</span><span>Üyelik gerekmez</span></div>
+      <label class="chk"><input type="checkbox" id="burn"><span><b>Açıldıktan sonra tamamen sil</b><br><span class="muted">İlk görüntülemede sunucudan kalıcı silinir; ikinci kez açılamaz.</span></span></label>
+      <div class="opts">
+        <div><div class="lbl">Saklama süresi</div><select id="days"></select></div>
+        <div><div class="lbl">Kullanıcı adına gönder <span class="muted">(isteğe bağlı)</span></div><input id="recipient" placeholder="@kullanici" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="33"></div>
+      </div>
+      <div id="recHint" class="muted" style="margin:-4px 0 14px"></div>
+      <button class="pri" id="sendBtn" style="width:100%;padding:12px">Gönder</button>
+      <div id="limitNote"></div>
+    </div>
+
+    <div class="card ticket hidden" id="resultCard">
+      <h2>Hazır</h2>
+      <div class="code" id="resCode"></div>
+      <div class="muted" id="resMeta" style="margin:6px 0 14px"></div>
+      <div class="row"><button class="pri" id="copyCode">Kodu kopyala</button><button id="copyLink">Bağlantıyı kopyala</button></div>
+    </div>
+
+    <div class="card">
+      <div class="row sb"><h2 style="margin:0">Planın</h2><span class="pill" id="planBadge"></span></div>
+      <div id="usageWrap">
+        <div class="bar"><b id="usageBar" style="width:0"></b></div>
+        <div class="muted" id="usageTxt"></div>
+      </div>
+      <div id="mineList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="tab-get" class="hidden">
+    <div class="card main">
+      <h2>Metni getir</h2>
+      <div class="row">
+        <input id="codeIn" class="grow" placeholder="Kod veya bağlantı" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="pri" id="getBtn">Getir</button>
+      </div>
+      <div id="getOut"></div>
+    </div>
+    <div class="card" id="inboxCard">
+      <h2>Bana gelenler</h2>
+      <div id="inboxList"></div>
+    </div>
+  </section>
+
+  <footer><a href="https://emirir41.github.io/highly/highly-sozlesme.html" target="_blank" rel="noopener noreferrer">Gizlilik ve Kullanım Koşulları</a></footer>
+</div>
+
+<dialog id="acctDlg"><div class="row sb"><h2 style="margin:0">Hesap / Üyelik Durumu</h2><button class="sm" id="closeDlg">Kapat</button></div><div id="acctBody" style="margin-top:14px"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* ================================================================
+   KONFİGÜRASYON — yalnızca publishable anahtarlar. service_role ASLA buraya.
+   Tüm paste işlemleri (limit, plan, süre, gelen kutusu) sunucudaki paste-api'de doğrulanır.
+   ================================================================ */
+const CONFIG = {
+  PASTE_SUPABASE_URL: 'https://qdedhqquerrssvstdkvh.supabase.co',
+  PASTE_SUPABASE_ANON_KEY: 'sb_publishable_DEOY1J_q6UsahWk4cqio6w_s5LLAS9n',
+  AUTH_SUPABASE_ANON_KEY: 'sb_publishable_ee4lJrXXYqOIVkRU6WrBTw_sP6UdVpg',
+  HIGHLY_CLIENT_ID: 'hly_Cr9VbZKENdtIipUOKiGzhlSy',
+  REDIRECT_URI: 'https://paste.highly.com.tr/index.html',  // panelde tanımlıyla BİREBİR aynı olmalı
+  OAUTH_AUTHORIZE_URL: 'https://id.highly.com.tr/oauth/authorize',
+  OAUTH_EXCHANGE_URL: 'https://ttuxfivcwdpyvhmybbna.supabase.co/functions/v1/highly-oauth',
+  OAUTH_SCOPE: '',
+  USE_PKCE: true
+};
+const API_URL = CONFIG.PASTE_SUPABASE_URL + '/functions/v1/paste-api';
+
+const PLANS = {
+  free:  {name:'Free',         max:5,   days:[1,7,15]},
+  tools: {name:'Highly Tools', max:100, days:[15,30,60]},
+  extra: {name:'Highly Extra', max:500, days:[15,30,60,90,120]}
+};
+const MAX_LEN = 100000, DAY = 864e5;
+
+/* ---------- yardımcılar ---------- */
+const $ = id => document.getElementById(id);
+function h(tag, attrs, ...kids){ // güvenli DOM: kullanıcı verisi yalnızca text node
+  const e = document.createElement(tag);
+  for (const k in (attrs||{})) k==='class' ? e.className=attrs[k] : k.startsWith('on') ? e.addEventListener(k.slice(2),attrs[k]) : e.setAttribute(k,attrs[k]);
+  kids.flat().forEach(c => e.append(c instanceof Node ? c : document.createTextNode(c)));
+  return e;
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Kopyalandı')}catch{toast('Kopyalanamadı — metni elle seç')}}
+function normCode(s){s=(s||'').trim();const m=s.match(/#([A-Za-z0-9]{6,12})\s*$/);return (m?m[1]:s).toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function left(iso){const ms=new Date(iso)-Date.now();if(ms<=0)return 'süresi doldu';const d=Math.floor(ms/DAY),hh=Math.floor(ms%DAY/36e5);return d>0?`${d} gün ${hh} sa kaldı`:`${hh} sa ${Math.floor(ms%36e5/6e4)} dk kaldı`}
+function dlText(name,txt){const a=h('a',{href:URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function initial(s){return (String(s||'?').replace(/^@/,'')[0]||'?').toUpperCase()}
+function errMsg(e){
+  const c = e && e.code;
+  if(c==='HP_LIMIT') return 'Aktif metin limitin doldu. Birini silip tekrar dene.';
+  if(c==='HP_DAYS') return 'Seçtiğin süre planında yok.';
+  if(c==='HP_EXPIRY') return 'Geçersiz saklama süresi.';
+  if(c==='recipient_not_found') return 'Bu kullanıcı adı bulunamadı.';
+  if(c==='no_session') return 'Oturum süresi doldu. Tekrar giriş yap.';
+  if(c==='invalid_content') return 'Metin boş ya da çok uzun.';
+  if(c==='network') return 'Bağlantı hatası. İnternetini kontrol et.';
+  console.error('[Highly Paste]', e);
+  return 'İşlem başarısız oldu' + (c ? ' (' + String(c).slice(0,16) + ')' : '') + '.';
+}
+
+/* ================================================================
+   OTURUM — Highly ID access_token'ı (1 saat). Plan ve kimlik sunucuda doğrulanır.
+   ================================================================ */
+const SKEY = 'hp_session';
+function readSession(){
+  try{ const x=JSON.parse(localStorage.getItem(SKEY)||'null'); if(x && typeof x.token==='string' && x.exp>Date.now()) return x }catch{}
+  try{ localStorage.removeItem(SKEY) }catch{}
+  return null;
+}
+const S = {user:null, plan:'free', source:null, mine:[], inbox:[]};
+
+async function api(action, body){
+  const sess = readSession();
+  let res;
+  try{
+    res = await fetch(API_URL,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+      headers:{'Content-Type':'application/json',apikey:CONFIG.PASTE_SUPABASE_ANON_KEY},
+      body:JSON.stringify({action, ...(body||{}), ...(sess?{token:sess.token}:{})})});
+  }catch{ const e=new Error('network'); e.code='network'; throw e }
+  const data = await res.json().catch(()=>null);
+  if(res.status===401 && data && data.error==='no_session'){
+    try{localStorage.removeItem(SKEY)}catch{}
+    const e=new Error('no_session'); e.code='no_session'; throw e;
+  }
+  if(!res.ok || !data){ const c=(data&&data.error)||res.status; const e=new Error(String(c)); e.code=c; throw e }
+  return data;
+}
+
+/* ================================================================
+   HIGHLY ID — OAuth2 Authorization Code (+PKCE)
+   ================================================================ */
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const rnd = n => b64u(crypto.getRandomValues(new Uint8Array(n)));
+const hasOauthCfg = !!CONFIG.HIGHLY_CLIENT_ID && /^https:\/\/[a-z0-9-]+\.supabase\.co\//.test(CONFIG.OAUTH_EXCHANGE_URL);
+
+async function startLogin(){
+  if(!hasOauthCfg) return toast('Giriş yapılandırılmamış');
+  const state = rnd(32), verifier = rnd(48);
+  sessionStorage.setItem('hp_oauth', JSON.stringify({state, verifier, t:Date.now(), h:location.hash}));
+  const u = new URL(CONFIG.OAUTH_AUTHORIZE_URL);
+  u.searchParams.set('response_type','code');
+  u.searchParams.set('client_id',CONFIG.HIGHLY_CLIENT_ID);
+  u.searchParams.set('redirect_uri',CONFIG.REDIRECT_URI);
+  u.searchParams.set('state',state);
+  if(CONFIG.OAUTH_SCOPE) u.searchParams.set('scope',CONFIG.OAUTH_SCOPE);
+  if(CONFIG.USE_PKCE){
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+    u.searchParams.set('code_challenge',b64u(d));
+    u.searchParams.set('code_challenge_method','S256');
+  }
+  location.assign(u.toString());
+}
+async function handleOauthCallback(){
+  const q = new URLSearchParams(location.search);
+  if(!q.has('code') && !q.has('error')) return false;
+  const code=q.get('code'), state=q.get('state');
+  history.replaceState(null,'',location.pathname);
+  let saved=null; try{ saved=JSON.parse(sessionStorage.getItem('hp_oauth')||'null') }catch{}
+  sessionStorage.removeItem('hp_oauth');
+  if(q.has('error')){ toast('Giriş iptal edildi'); return true }
+  if(!saved || !code || !state || state!==saved.state || Date.now()-saved.t>6e5){ toast('Giriş doğrulanamadı. Tekrar dene.'); return true }
+  if(/^#[A-Za-z0-9]{6,12}$/.test(saved.h||'')) history.replaceState(null,'',location.pathname+saved.h);
+  try{
+    const key = CONFIG.AUTH_SUPABASE_ANON_KEY;
+    const res = await fetch(CONFIG.OAUTH_EXCHANGE_URL,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+      headers:{'Content-Type':'application/json', ...(key?{apikey:key,Authorization:'Bearer '+key}:{})},
+      body:JSON.stringify({code, redirect_uri:CONFIG.REDIRECT_URI, client_id:CONFIG.HIGHLY_CLIENT_ID, ...(CONFIG.USE_PKCE?{code_verifier:saved.verifier}:{})})});
+    const d = await res.json().catch(()=>null);
+    if(!res.ok || !d || typeof d.access_token!=='string') throw new Error('exchange');
+    const ttl = Math.min(+d.expires_in||3600, 3600);
+    localStorage.setItem(SKEY, JSON.stringify({token:d.access_token, exp:Date.now()+ttl*1000}));
+    toast('Highly ID ile giriş yapıldı');
+  }catch{ toast('Giriş tamamlanamadı. Tekrar dene.') }
+  return true;
+}
+
+/* ================================================================
+   ARAYÜZ
+   ================================================================ */
+async function refresh(){
+  S.user=null; S.mine=[]; S.inbox=[];
+  if(readSession()){
+    try{ S.user = await api('me') }catch(e){ if(e.code==='no_session') toast('Oturum süresi doldu. Tekrar giriş yap.') }
+    if(S.user){ try{ const l=await api('lists'); S.mine=l.mine||[]; S.inbox=l.inbox||[] }catch{} }
+  }
+  S.plan = (S.user && S.user.plan in PLANS) ? S.user.plan : 'free';
+  S.source = (S.user && S.user.source) || null;
+  render();
+}
+function render(){
+  const n=$('cfgNotice');
+  n.replaceChildren(!hasOauthCfg ? h('div',{class:'notice bad'},'Giriş yapılandırılmamış (misafir olarak kullanılabilir).') : '');
+
+  const p=PLANS[S.plan], who=S.user && (S.user.username ? '@'+S.user.username : 'Hesabın');
+  $('planBadge').textContent = p.name + (S.source ? ' · '+(S.source==='web'?'web':'mobil') : '');
+  $('planBadge').dataset.plan = S.plan;
+  const sel=$('days'), prev=+sel.value;
+  sel.replaceChildren(...p.days.map(d=>h('option',{value:d},d+' gün')));
+  sel.value = p.days.includes(prev) ? prev : p.days[p.days.length-1];
+
+  const ab=$('acctBtn');
+  ab.replaceChildren(...(S.user ? [h('span',{class:'av'},initial(who==='Hesabın'?'H':who)), who] : ['Giriş yap']));
+  ab.classList.toggle('chip',!!S.user);
+
+  $('recipient').disabled = !S.user;
+  $('recipient').placeholder = S.user ? '@kullanici' : 'Giriş yapınca açılır';
+  $('recHint').textContent = S.user ? '' : 'Giriş yaparsan bir kullanıcı adına doğrudan gönderebilirsin; sadece o kişi açabilir.';
+
+  const used=S.mine.length;
+  $('usageWrap').classList.toggle('hidden',!S.user);
+  $('usageBar').style.width=Math.min(100,used/p.max*100)+'%';
+  $('usageTxt').textContent=`${used} / ${p.max} aktif metin · en fazla ${Math.max(...p.days)} gün`;
+  const note=$('limitNote'); note.replaceChildren();
+  if(!S.user) note.append(h('div',{class:'muted',style:'margin-top:12px'},'Misafir metinler en fazla 15 gün saklanır. Giriş yaparsan planın, listen ve gelen kutun aktif olur.'));
+  else if(S.plan==='free' && used>=p.max){
+    const oldest=S.mine[S.mine.length-1];
+    note.append(h('div',{class:'notice warn'},`Free planda ${p.max} metin doldu. Yeni metin gönderirsen en eskisi (${oldest?oldest.code:'—'}) otomatik silinir.`));
+  } else if(used>=p.max) note.append(h('div',{class:'notice bad'},'Aktif metin limitin doldu. Yeni göndermek için birini sil.'));
+
+  $('mineList').replaceChildren(...S.mine.map(x=>h('div',{class:'item'},
+    h('span',{class:'c'},x.code),
+    h('span',{class:'muted grow'},(x.burn_after_read?'🔥 okununca silinir · ':'')+left(x.expires_at)),
+    h('button',{class:'sm',onclick:()=>copy(location.href.split('#')[0]+'#'+x.code)},'Bağlantı'),
+    h('button',{class:'sm danger',onclick:async()=>{try{await api('delete',{id:x.id});toast('Silindi');refresh()}catch(e){toast(errMsg(e))}}},'Sil'))));
+
+  // gelen kutusu
+  const bd=$('inboxBadge'); bd.textContent=S.inbox.length; bd.classList.toggle('hidden',!S.user||!S.inbox.length);
+  $('inboxList').replaceChildren(...(!S.user
+    ? [h('div',{class:'muted'},'Giriş yapınca sana kullanıcı adınla gönderilen metinler burada görünür. '),h('button',{class:'sm pri',style:'margin-top:10px',onclick:startLogin},'Giriş yap')]
+    : S.inbox.length
+      ? S.inbox.map(x=>h('div',{class:'item'},
+          h('span',{class:'av'},initial(x.sender_username)),
+          h('div',{class:'grow'},h('div',{class:'who'},x.sender_username?'@'+x.sender_username:'Bilinmeyen gönderen'),
+            h('div',{class:'muted'},(x.burn_after_read?'🔥 okununca silinir · ':'')+left(x.expires_at)+' · '+x.code)),
+          h('button',{class:'sm pri',onclick:()=>{tab('get');$('codeIn').value=x.code;lookup()}},'Aç')))
+      : [h('div',{class:'muted'},'Henüz sana gönderilen metin yok.')]));
+}
+
+/* ---- gönder ---- */
+$('content').addEventListener('input',e=>$('count').textContent=e.target.value.length.toLocaleString('tr-TR')+' / 100.000');
+$('pasteBtn').onclick=async()=>{try{const t=await navigator.clipboard.readText();$('content').value=t.slice(0,MAX_LEN);$('content').dispatchEvent(new Event('input'))}catch{toast('Pano izni yok — Ctrl/Cmd+V ile yapıştır')}};
+$('sendBtn').onclick=async()=>{
+  const content=$('content').value, days=+$('days').value, burn=$('burn').checked, btn=$('sendBtn');
+  const recipient=$('recipient').value.trim().replace(/^@/,'');
+  if(!content.trim()) return toast('Önce bir metin yaz');
+  if(content.length>MAX_LEN) return toast('Metin çok uzun');
+  if(!PLANS[S.plan].days.includes(days)) return toast('Bu süre planında yok');
+  if(recipient && !S.user) return toast('Kullanıcıya göndermek için giriş yap');
+  btn.disabled=true;
+  try{
+    const r=await api('create',{content,burn,days,...(recipient?{recipient}:{})});
+    $('resCode').replaceChildren(h('span',null,r.code.slice(0,4)),h('span',null,r.code.slice(4)));
+    $('resMeta').textContent=(r.recipient_username?`@${r.recipient_username} kullanıcısına gönderildi, sadece o açabilir · `:'')+(burn?'Açılınca tamamen silinecek · ':'')+left(r.expires_at);
+    $('copyCode').onclick=()=>copy(r.code);
+    $('copyLink').onclick=()=>copy(location.href.split('#')[0]+'#'+r.code);
+    $('resultCard').classList.remove('hidden');
+    $('content').value='';$('recipient').value='';$('content').dispatchEvent(new Event('input'));
+    await refresh();
+  }catch(e){toast(errMsg(e));if(e.code==='no_session')refresh()}
+  btn.disabled=false;
+};
+
+/* ---- al: ÖNCE bak (silmez), SONRA bilinçli onayla aç ---- */
+let busy=false, shown=false;
+addEventListener('beforeunload',e=>{if(shown){e.preventDefault();e.returnValue=''}});
+async function lookup(){
+  const code=normCode($('codeIn').value), out=$('getOut'); out.replaceChildren(); shown=false;
+  if(code.length<6) return toast('Geçerli bir kod gir');
+  if(busy) return; busy=true;
+  try{
+    const m=await api('fetch',{code,consume:false});
+    if(m.status==='notfound') out.append(h('div',{class:'notice bad'},'Bu kodla metin bulunamadı: hiç olmadı, silindi, okunup yok edildi ya da sana ait değil.'));
+    else if(m.status==='expired') out.append(h('div',{class:'notice bad'},'Bu metnin süresi dolmuş; artık erişilemez.'));
+    else if(m.burn_after_read){
+      const b=h('button',{class:'pri',onclick:()=>reveal(code,b)},'Göster ve sil');
+      out.append(h('div',{class:'notice warn'},'🔥 Bu metin "Açıldıktan sonra tamamen sil" ile gönderilmiş. Göster\'e bastığın anda sunucudan kalıcı silinir; sayfayı yenilersen bir daha açılamaz. Hazır olduğunda devam et.'),b);
+    } else { busy=false; await reveal(code); }
+  }catch(e){out.append(h('div',{class:'notice bad'},errMsg(e)))}
+  busy=false;
+}
+async function reveal(code,btn){
+  if(busy) return; busy=true; if(btn) btn.disabled=true;
+  const out=$('getOut'); out.replaceChildren();
+  try{
+    const r=await api('fetch',{code,consume:true});
+    if(r.status!=='ok') out.append(h('div',{class:'notice bad'},r.status==='expired'?'Süresi dolmuş.':'Metin artık yok (başkası açmış olabilir).'));
+    else{
+      shown=!!r.burn_after_read;
+      out.append(
+        r.burn_after_read ? h('div',{class:'notice okc'},'🔥 Bu metin açıldı ve sunucudan tamamen silindi. Şimdi kopyala ya da indir; sayfadan çıkarsan bir daha ulaşılamaz.') : h('div',{class:'muted',style:'margin-top:10px'},left(r.expires_at)),
+        r.sender_username ? h('div',{class:'muted'},'@'+r.sender_username+' gönderdi') : '',
+        h('div',{class:'out'},r.content),
+        h('div',{class:'row'},h('button',{class:'pri',onclick:()=>copy(r.content)},'Metni kopyala'),h('button',{onclick:()=>dlText('highly-paste-'+code+'.txt',r.content)},'.txt indir')));
+      if(S.user) refresh();
+    }
+  }catch(e){
+    out.append(h('div',{class:'notice bad'},'İstek tamamlanamadı. Metin silinmiş olabilir; tekrar dene — silinmişse "bulunamadı" göreceksin. '+errMsg(e)));
+    if(btn) btn.disabled=false;
+  }
+  busy=false;
+}
+$('getBtn').onclick=lookup;
+$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')lookup()});
+
+/* ---- sekmeler / hash ---- */
+function tab(n){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));$('tab-send').classList.toggle('hidden',n!=='send');$('tab-get').classList.toggle('hidden',n!=='get')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function fromHash(){const c=normCode(location.hash.slice(1));if(c.length>=6){tab('get');$('codeIn').value=c;history.replaceState(null,'',location.pathname+location.search);lookup()}}
+addEventListener('hashchange',fromHash);
+
+/* ---- hesap ---- */
+$('acctBtn').onclick=()=>{
+  if(!S.user){ startLogin(); return; }
+  const b=$('acctBody'), p=PLANS[S.plan];
+  b.replaceChildren(
+    h('div',{class:'notice'},'Giriş: '+(S.user.username?'@'+S.user.username:'Highly ID hesabın')),
+    h('div',{class:'row sb'},h('span',null,'Aktif plan'),h('span',{class:'pill','data-plan':S.plan},p.name+(S.source?(S.source==='web'?' · web':' · mobil'):''))),
+    h('div',{class:'muted',style:'margin:6px 0 14px'},`${p.max} aktif metin · ${p.days.join('/')} gün`),
+    h('div',{class:'row'},
+      h('button',{onclick:async()=>{await refresh();$('acctDlg').close();toast('Plan yeniden kontrol edildi')}},'Planı yeniden kontrol et'),
+      h('button',{class:'danger',onclick:()=>{try{localStorage.removeItem(SKEY)}catch{}$('acctDlg').close();refresh()}},'Çıkış')));
+  $('acctDlg').showModal();
+};
+$('closeDlg').onclick=()=>$('acctDlg').close();
+
+/* ---- başlat ---- */
+(async()=>{await handleOauthCallback();await refresh();fromHash()})();
+</script>
+</body>
+</html>
